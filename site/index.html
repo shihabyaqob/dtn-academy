@@ -2,32 +2,36 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#262624" media="(prefers-color-scheme: dark)">
 <title>DTN Academy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: an engineering course binder, exact and calm, never cute
-   IDEA: a network datasheet that doubles as a lab notebook
+/* VOICE: calm, warm, exact, like a good study companion
+   IDEA: a course notebook in the same warm paper and clay tones as Claude
    PICTURE: a level ring and a learning track drawn like a network path
-   COLOUR and TYPE: cobalt strip, white sheets, pale cobalt zones; Space Grotesk + Inter
-   LAYOUT: sticky title strip, one column of datasheet panels, max 1100px */
-:root{color-scheme:light dark;--disp:"Space Grotesk",Inter,system-ui,sans-serif;
---bg:light-dark(#f6f7fb,#0a0d18);--sheet:light-dark(#ffffff,#11162a);--zone:light-dark(#eef2ff,#16204a);
---ink:light-dark(#10131a,#e9edf8);--mute:light-dark(#525b70,#a1aac0);--line:light-dark(#dde3f0,#262f4d);
---cob:light-dark(#1240e0,#7d98ff);--strip:#1240e0;--on:#ffffff;
---ok:light-dark(#0f7a4a,#54cf92);--okz:light-dark(#e6f6ee,#0f2a1f);--bad:light-dark(#b4141f,#ff7d7d);--badz:light-dark(#fdecec,#2e1418);
---warn:light-dark(#9a5b00,#f2bb57);--r:10px}
+   COLOUR and TYPE: ivory paper, warm greys, one clay accent; Source Serif 4 headings + Inter
+   LAYOUT: compact header, bottom tab bar on phones, panels up to 1240px; follows the system light or dark theme */
+:root{color-scheme:light dark;--disp:"Source Serif 4",Georgia,"Times New Roman",serif;
+--bg:light-dark(#faf9f5,#262624);--sheet:light-dark(#ffffff,#30302e);--zone:light-dark(#f0eee6,#3a3936);
+--ink:light-dark(#1f1e1d,#faf9f5);--mute:light-dark(#5e5d59,#b7b5ad);--line:light-dark(#e6e3d9,#45443f);
+--cob:light-dark(#b9532f,#e08a6a);--onacc:light-dark(#ffffff,#1f1e1d);
+--ok:light-dark(#2e7a4d,#86cf9f);--okz:light-dark(#e8f3ea,#2c3a30);--bad:light-dark(#b3261e,#f2897e);--badz:light-dark(#fbeceb,#45302d);
+--warn:light-dark(#8a5a00,#e9b867);--r:12px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+@media(min-width:1600px){body{font-size:17px}}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.18;margin:0;text-wrap:balance}
 button,select,textarea,input{font:inherit;color:inherit}
-button{cursor:pointer;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--sheet)}
-button:hover{border-color:var(--cob)}button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--cob);outline-offset:2px}
-.pri{background:var(--cob);border-color:var(--cob);color:light-dark(#fff,#0a0d18);font-weight:600}
-.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--sheet)}
+@media(hover:hover){button:hover{border-color:var(--cob)}}button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--cob);outline-offset:2px}
+.pri{background:var(--cob);border-color:var(--cob);color:var(--onacc);font-weight:600}
+@media(hover:hover){.pri:hover{filter:brightness(1.07)}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 .panel{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2.4vw,28px)}
 .kicker{font-size:13px;color:var(--mute);margin:0 0 6px}
 .muted{color:var(--mute)}
@@ -38,35 +42,47 @@ button:hover{border-color:var(--cob)}button:focus-visible,select:focus-visible,t
 <body>
 
 <style>
-.strip{background:var(--strip);color:var(--on);position:sticky;top:0;z-index:5}
-.strip .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:10px}
-.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
-.brand b{font-family:var(--disp);font-size:20px;font-weight:600}
-.brand small{opacity:.85;font-size:13px}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{color:var(--on);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
-nav a[aria-current=page]{background:rgba(255,255,255,.18)}
-nav a:hover{background:rgba(255,255,255,.12)}
-#save{font-size:12px;opacity:.85}
-@media(max-width:600px){.strip{position:static}.brand small{display:none}}
-#stage{scroll-margin-top:90px}
+.strip{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;padding-top:env(safe-area-inset-top)}
+.strip .wrap{display:flex;align-items:center;gap:12px;padding-block:8px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.brand b{font-family:var(--disp);font-size:21px;font-weight:600;white-space:nowrap}
+.brand small{color:var(--mute);font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav{display:flex;gap:2px}
+nav a{color:var(--mute);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+nav a svg{width:18px;height:18px;flex:none}
+nav a[aria-current=page]{background:var(--zone);color:var(--ink);font-weight:500}
+@media(hover:hover){nav a:hover{background:var(--zone);color:var(--ink)}}
+#save{font-size:12px;color:var(--mute);white-space:nowrap}
+#stage{scroll-margin-top:84px}
+@media(max-width:1180px){#save{display:none}}
+@media(max-width:1000px){.brand small{display:none}nav a svg{display:none}}
+@media(max-width:760px){
+ .strip{position:static}.strip .wrap{min-height:52px}
+ nav{position:fixed;z-index:8;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--sheet);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ nav a{flex-direction:column;justify-content:center;gap:2px;font-size:11px;padding:6px 2px;color:var(--mute);min-height:54px}
+ nav a svg{display:block;width:22px;height:22px}
+ nav a[aria-current=page]{background:var(--zone);color:var(--cob)}
+ .strip{backdrop-filter:none;background:var(--bg)}
+ body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+}
 </style>
 <header class="strip"><div class="wrap">
- <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="7" width="11" height="16" rx="2" fill="none" stroke="#fff" stroke-width="2"/><rect x="17" y="7" width="11" height="16" rx="2" fill="#fff" opacity=".85"/><path d="M13 12h4M17 18h-4" stroke="#fff" stroke-width="2"/></svg><div><b>DTN Academy</b><br><small>Digital twin networks, from foundations to research</small></div></div>
- <nav aria-label="Main"><a href="#home">Dashboard</a><a href="#m0">Module 0</a><a href="#m1">Module 1</a><a href="#glossary">Glossary</a><a href="#cards">Flashcards</a></nav>
- <span id="save">Saving to this browser</span>
+ <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="7" width="11" height="16" rx="3" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="17" y="7" width="11" height="16" rx="3" fill="var(--cob)"/><path d="M13 12h4M17 18h-4" stroke="var(--cob)" stroke-width="2"/></svg><div><b>DTN Academy</b><br><small>Digital twin networks, from foundations to research</small></div></div>
+ <nav aria-label="Main"><a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Dashboard</span></a><a href="#m0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg><span>Module 0</span></a><a href="#m1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Module 1</span></a><a href="#glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>Glossary</span></a><a href="#cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="13" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v11"/></svg><span>Cards</span></a></nav>
+ <span id="save">Saved to this browser</span>
 </div></header>
 
 <style>
 main{padding-block:clamp(20px,3vw,40px) 60px}
 .view{display:grid;gap:20px}
-.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:stretch}
+.hero{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:stretch}
 .ring{display:grid;place-items:center;text-align:center}
 .ring svg{width:min(240px,100%);height:auto}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:1100px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .stat{background:var(--zone);border-radius:8px;padding:14px 16px}
 .stat span{font-size:13px;color:var(--mute)}.stat b{display:block;font:600 clamp(24px,3vw,32px)/1.1 var(--disp)}
-.track{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:s}
+.track{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;counter-reset:s}
 .stn{position:relative;border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--sheet);text-align:left;display:block;min-height:120px;color:inherit;text-decoration:none}
 .stn .n{font:600 13px var(--disp);color:var(--cob)}
 .stn h3{font-size:16px;margin:4px 0 8px}
@@ -80,19 +96,23 @@ main{padding-block:clamp(20px,3vw,40px) 60px}
 .bdg{border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center;font-size:13px}
 .bdg svg{display:block;margin:0 auto 6px}
 .bdg.off{opacity:.45}
-@media(max-width:700px){.hero{grid-template-columns:1fr}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.ring svg{width:180px}.stat{padding:12px}}
+@media(max-width:400px){.track{grid-template-columns:repeat(2,minmax(0,1fr))}.stn{padding:12px;min-height:104px}.skill{grid-template-columns:100px minmax(0,1fr) 40px}}
+@media(min-width:1200px){.track{grid-template-columns:repeat(7,minmax(0,1fr))}}
 </style>
 <main class="wrap" id="app" aria-live="polite"></main>
 
 <style>
 .mhead{display:grid;gap:12px}
 .steps{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:760px){.steps{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-4px;padding:2px 4px}.steps::-webkit-scrollbar{display:none}.steps button{flex:none;scroll-snap-align:start}}
 .steps button{min-height:38px;font-size:14px;padding:0 12px;display:inline-flex;align-items:center;gap:6px}
-.steps button[aria-current=step]{background:var(--cob);color:light-dark(#fff,#0a0d18);border-color:var(--cob)}
+.steps button[aria-current=step]{background:var(--cob);color:var(--onacc);border-color:var(--cob)}
 .steps button.ok::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
-.card h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:12px}
+.card h2{font-size:clamp(20px,1.2vw + 15px,28px);margin-bottom:12px}
 .prose{max-width:70ch}.prose p{margin:0 0 12px}.prose ul{margin:0 0 12px;padding-left:20px}.prose li{margin:4px 0}
-.fig{margin:16px 0;background:var(--zone);border-radius:8px;padding:12px}.fig svg{width:100%;height:auto;display:block}
+.fig{margin:16px 0;background:var(--zone);border-radius:8px;padding:12px;overflow-x:auto}.fig svg{width:100%;height:auto;display:block;min-width:560px}
+@media(max-width:600px){.fig{margin-inline:-6px}}
 .opts{display:grid;gap:8px;margin:14px 0}
 .opt{text-align:left;padding:12px 14px;min-height:48px;line-height:1.4}
 .opt.right{border-color:var(--ok);background:var(--okz)}.opt.wrong{border-color:var(--bad);background:var(--badz)}
@@ -102,8 +122,10 @@ main{padding-block:clamp(20px,3vw,40px) 60px}
 .nav2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
 .err{color:var(--bad);font-size:13px;margin:6px 0 0}
 .terms{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.xp{position:fixed;right:20px;bottom:20px;opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;transform:translateY(120px);transition:transform .3s;z-index:9}
+.xp{border-radius:10px;position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;transform:translateY(120px);transition:transform .3s;z-index:9}
 .xp.show{transform:none;opacity:1}
+@media(max-width:760px){.xp{left:16px;right:16px;text-align:center;bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media(max-width:600px){.panel{border-radius:12px}main{padding-top:14px}.view{gap:14px}}
 </style>
 
 <style>
@@ -120,7 +142,7 @@ select{min-height:44px;border-radius:8px;border:1px solid var(--line);background
 textarea{width:100%;min-height:150px;border-radius:8px;border:1px solid var(--line);background:var(--sheet);padding:12px;font-size:16px;line-height:1.55}
 .lvl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;align-items:end;height:120px;margin:14px 0 6px}
 .lvl div{background:var(--zone);border-radius:4px 4px 0 0;display:flex;align-items:flex-end;justify-content:center;font:600 13px var(--disp);padding-bottom:6px;color:var(--mute)}
-.lvl div.on{background:var(--cob);color:light-dark(#fff,#0a0d18)}
+.lvl div.on{background:var(--cob);color:var(--onacc)}
 </style>
 
 <style>
@@ -151,7 +173,7 @@ const MODS=[
 const STEPS=[["hook","Hook"],["concepts","Concepts"],["lab","Lab"],["paper","Paper spotlight"],["check","Check"],["explain","Explain it back"],["boss","Boss challenge"]];
 
 const FIG={
-loop:`<svg viewBox="0 0 640 210" role="img" aria-label="Physical network and its digital twin joined by a two-way link"><title>The digital twin loop</title>
+loop:`<div class="fig"><svg viewBox="0 0 640 210" role="img" aria-label="Physical network and its digital twin joined by a two-way link"><title>The digital twin loop</title>
 <rect x="20" y="30" width="220" height="150" rx="10" fill="none" stroke="currentColor" stroke-opacity=".35"/>
 <rect x="400" y="30" width="220" height="150" rx="10" fill="var(--cob)" fill-opacity=".12" stroke="var(--cob)"/>
 <text x="130" y="58" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">Physical space</text>
@@ -164,20 +186,20 @@ loop:`<svg viewBox="0 0 640 210" role="img" aria-label="Physical network and its
 <text x="320" y="75" text-anchor="middle" font-size="13" fill="currentColor">live data (P2V)</text>
 <text x="320" y="158" text-anchor="middle" font-size="13" fill="var(--cob)">decisions (V2P)</text>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="currentColor" stroke-width="1.6"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="var(--cob)" stroke-width="1.6"/></marker></defs>
-<text x="320" y="200" text-anchor="middle" font-size="13" fill="currentColor" fill-opacity=".7">Twin-to-twin links (V2V) and device-to-device links (P2P) live inside each space</text></svg>`,
-flows:`<svg viewBox="0 0 640 170" role="img" aria-label="Four communication flows"><title>Four flows</title>
-${[["P2P","Physical to physical","Devices talk to devices: Wi-Fi, 5G, satellite"],["P2V","Physical to virtual","Live state feeds the twin"],["V2V","Virtual to virtual","Twins share data on servers"],["V2P","Virtual to physical","Decisions go back. Most critical"]].map((f,i)=>`<g transform="translate(${10+i*157},10)"><rect width="148" height="150" rx="8" fill="${i===3?'var(--cob)':'none'}" fill-opacity="${i===3?.12:1}" stroke="${i===3?'var(--cob)':'currentColor'}" stroke-opacity="${i===3?1:.35}"/><text x="74" y="38" text-anchor="middle" font-size="22" font-weight="600" fill="${i===3?'var(--cob)':'currentColor'}">${f[0]}</text><text x="74" y="64" text-anchor="middle" font-size="12.5" fill="currentColor">${f[1]}</text><foreignObject x="8" y="78" width="132" height="68"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px;line-height:1.35;text-align:center;color:var(--mute)">${f[2]}</div></foreignObject></g>`).join('')}</svg>`,
-stack:`<svg viewBox="0 0 640 290" role="img" aria-label="DTN reference architecture with physical space, three virtual layers and a two-way connection"><title>DTN reference architecture</title>
+<text x="320" y="200" text-anchor="middle" font-size="13" fill="currentColor" fill-opacity=".7">Twin-to-twin links (V2V) and device-to-device links (P2P) live inside each space</text></svg></div>`,
+flows:`<div class="fig"><svg viewBox="0 0 640 170" role="img" aria-label="Four communication flows"><title>Four flows</title>
+${[["P2P","Physical to physical","Devices talk to devices: Wi-Fi, 5G, satellite"],["P2V","Physical to virtual","Live state feeds the twin"],["V2V","Virtual to virtual","Twins share data on servers"],["V2P","Virtual to physical","Decisions go back. Most critical"]].map((f,i)=>`<g transform="translate(${10+i*157},10)"><rect width="148" height="150" rx="8" fill="${i===3?'var(--cob)':'none'}" fill-opacity="${i===3?.12:1}" stroke="${i===3?'var(--cob)':'currentColor'}" stroke-opacity="${i===3?1:.35}"/><text x="74" y="38" text-anchor="middle" font-size="22" font-weight="600" fill="${i===3?'var(--cob)':'currentColor'}">${f[0]}</text><text x="74" y="64" text-anchor="middle" font-size="12.5" fill="currentColor">${f[1]}</text><foreignObject x="8" y="78" width="132" height="68"><div xmlns="http://www.w3.org/1999/xhtml" style="font-size:12.5px;line-height:1.35;text-align:center;color:var(--mute)">${f[2]}</div></foreignObject></g>`).join('')}</svg></div>`,
+stack:`<div class="fig"><svg viewBox="0 0 640 290" role="img" aria-label="DTN reference architecture with physical space, three virtual layers and a two-way connection"><title>DTN reference architecture</title>
 ${[["Service layer","What-if analysis, optimisation, diagnosis, security"],["DT model layer","Basic, environment, behavioural, performance models"],["Data layer","Acquire, process, fuse, store, serve, secure"]].map((l,i)=>`<g transform="translate(150,${14+i*62})"><rect width="470" height="52" rx="8" fill="var(--cob)" fill-opacity="${.22-i*.05}" stroke="var(--cob)"/><text x="16" y="22" font-size="15" font-weight="600" fill="var(--cob)">${l[0]}</text><text x="16" y="41" font-size="12.5" fill="currentColor">${l[1]}</text></g>`).join('')}
 <text x="130" y="105" text-anchor="end" font-size="13" fill="var(--cob)">Virtual</text><text x="130" y="122" text-anchor="end" font-size="13" fill="var(--cob)">space</text>
 <path d="M140 16V196" stroke="var(--cob)" stroke-dasharray="4 4"/>
 <g transform="translate(150,226)"><rect width="470" height="52" rx="8" fill="none" stroke="currentColor" stroke-opacity=".45"/><text x="16" y="22" font-size="15" font-weight="600" fill="currentColor">Physical space</text><text x="16" y="41" font-size="12.5" fill="currentColor">Routers, base stations, IoT, vehicles, UAVs</text></g>
 <path d="M330 222V202" stroke="currentColor" stroke-width="2" marker-end="url(#ah3)"/><path d="M440 202V222" stroke="var(--cob)" stroke-width="2" marker-end="url(#ah4)"/>
 <text x="322" y="216" text-anchor="end" font-size="12" fill="currentColor">P2V</text><text x="448" y="216" font-size="12" fill="var(--cob)">V2P</text>
-<defs><marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="currentColor" stroke-width="1.6"/></marker><marker id="ah4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="var(--cob)" stroke-width="1.6"/></marker></defs></svg>`,
-levels:`<svg viewBox="0 0 640 200" role="img" aria-label="Five levels of digital twin models as rising steps"><title>Five-level model taxonomy</title>
+<defs><marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="currentColor" stroke-width="1.6"/></marker><marker id="ah4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="var(--cob)" stroke-width="1.6"/></marker></defs></svg></div>`,
+levels:`<div class="fig"><svg viewBox="0 0 640 200" role="img" aria-label="Five levels of digital twin models as rising steps"><title>Five-level model taxonomy</title>
 ${[["L1","Static structure",">1 h"],["L2","Dynamic temporal","1 min–1 h"],["L3","Short-term inference","1 s–1 min"],["L4","Long-term inference","<1 s"],["L5","Ultra inference","<10 ms"]].map((l,i)=>`<g transform="translate(${12+i*125},${150-i*30})"><rect width="116" height="${40+i*30}" rx="6" fill="var(--cob)" fill-opacity="${.1+i*.12}" stroke="var(--cob)" stroke-opacity=".6"/><text x="10" y="22" font-size="15" font-weight="600" fill="currentColor">${l[0]}</text><text x="10" y="-22" font-size="12" fill="currentColor">${l[1]}</text><text x="10" y="-6" font-size="12" fill="currentColor" fill-opacity=".7">data ${l[2]}</text></g>`).join('')}
-<path d="M262 22V196" stroke="var(--bad)" stroke-dasharray="4 4"/><text x="268" y="20" font-size="12" fill="var(--bad)">Most twins today stop here</text></svg>`
+<path d="M262 22V196" stroke="var(--bad)" stroke-dasharray="4 4"/><text x="268" y="20" font-size="12" fill="var(--bad)">Most twins today stop here</text></svg></div>`
 };
 
 const MOD={
@@ -352,11 +374,12 @@ let S=blank();
 try{const r=localStorage.getItem(KEY);if(r){S=Object.assign(blank(),JSON.parse(r))}}catch(e){}
 let db=null,docRef=null,sample=null,saveT=null,writing=false,pending=false;
 const saveEl=document.getElementById("save");
+function setSave(t){saveEl.textContent=t;const e=document.getElementById("save2");if(e)e.textContent=t}
 
 function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  if(docRef){clearTimeout(saveT);saveT=setTimeout(push,900)}}
 async function push(){if(writing){pending=true;return}writing=true;
- try{await docRef.set({state:JSON.stringify(S)});saveEl.textContent="Saved to your account"}catch(e){saveEl.textContent="Saved to this browser"}
+ try{await docRef.set({state:JSON.stringify(S)});setSave("Saved to your account")}catch(e){setSave("Saved to this browser")}
  writing=false;if(pending){pending=false;push()}}
 
 (async()=>{try{
@@ -365,7 +388,7 @@ async function push(){if(writing){pending=true;return}writing=true;
  if(d&&u){const id=await u.id();if(id){db=d;docRef=db.doc("data/users/"+id+"/progress");
   const snap=await docRef.get();
   if(snap.exists){const r=JSON.parse(snap.data().state||"{}");if((r.t||0)>(S.t||0)){S=Object.assign(blank(),r);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}}
-  saveEl.textContent="Saved to your account"}}
+  setSave("Saved to your account")}}
  if(route().startsWith("m"))render();
 }catch(e){}})();
 
@@ -392,7 +415,7 @@ function render(){const r=route();
 window.addEventListener("hashchange",()=>{render();window.scrollTo(0,0)});
 
 function ringSVG(){const L=lvl(),R=92,C=2*Math.PI*R,off=C*(1-L.pct);
- return `<svg viewBox="0 0 240 240" role="img" aria-label="Level ${L.i+1}, ${L.name}, ${Math.round(L.pct*100)}% to next level"><circle cx="120" cy="120" r="${R}" fill="none" stroke="var(--zone)" stroke-width="16"/><circle cx="120" cy="120" r="${R}" fill="none" stroke="var(--cob)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 120 120)" style="transition:stroke-dashoffset .8s"/><text x="120" y="100" text-anchor="middle" font-size="14" fill="var(--mute)">Level ${L.i+1}</text><text x="120" y="132" text-anchor="middle" font-size="26" font-weight="600" font-family="Space Grotesk, Inter, sans-serif" fill="currentColor">${L.name}</text><text x="120" y="158" text-anchor="middle" font-size="13" fill="var(--mute)">${L.next?Math.round(L.next[1]-S.xp)+" XP to "+L.next[0]:"Top level"}</text></svg>`}
+ return `<svg viewBox="0 0 240 240" role="img" aria-label="Level ${L.i+1}, ${L.name}, ${Math.round(L.pct*100)}% to next level"><circle cx="120" cy="120" r="${R}" fill="none" stroke="var(--zone)" stroke-width="16"/><circle cx="120" cy="120" r="${R}" fill="none" stroke="var(--cob)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 120 120)" style="transition:stroke-dashoffset .8s"/><text x="120" y="100" text-anchor="middle" font-size="14" fill="var(--mute)">Level ${L.i+1}</text><text x="120" y="132" text-anchor="middle" font-size="26" font-weight="600" font-family="Source Serif 4, Georgia, serif" fill="currentColor">${L.name}</text><text x="120" y="158" text-anchor="middle" font-size="13" fill="var(--mute)">${L.next?Math.round(L.next[1]-S.xp)+" XP to "+L.next[0]:"Top level"}</text></svg>`}
 function nextAction(){for(const id of["m0","m1"]){if(!done(id)){const m=S.m[id];return{id,label:(m.hook===null&&id==="m0"?"Start ":"Continue ")+MODS.find(x=>x.id===id).n+": "+STEPS[m.step][1]}}}return{id:"cards",label:"Review flashcards"}}
 function dailyQ(){const pool=[];["m0","m1"].forEach(id=>MOD[id].quiz.forEach(q=>pool.push(q)));let h=0;for(const c of today())h=(h*31+c.charCodeAt(0))>>>0;return pool[h%pool.length]}
 
@@ -401,7 +424,7 @@ function viewHome(){const L=lvl(),na=nextAction(),dq=dailyQ(),dd=S.daily.last===
  <section class="hero"><div class="panel ring">${ringSVG()}</div>
  <div class="panel" style="display:grid;gap:16px;align-content:start"><div><p class="kicker">Your study binder</p><h1 style="font-size:clamp(28px,4vw,44px)">Learn digital twin networks the way you'd build one</h1></div>
  <div class="stats"><div class="stat"><span>Total XP</span><b>${S.xp}</b></div><div class="stat"><span>Daily streak</span><b>${S.streak.n} ${S.streak.n===1?"day":"days"}</b></div><div class="stat"><span>Flashcards due</span><b>${dueCards().length}</b></div><div class="stat"><span>Badges</span><b>${S.badges.length}/${BADGES.length}</b></div></div>
- <div><a href="#${na.id}" style="text-decoration:none"><button class="pri">${esc(na.label)}</button></a></div></div></section>
+ <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><a href="#${na.id}" style="text-decoration:none"><button class="pri">${esc(na.label)}</button></a><span class="muted" style="font-size:13px" id="save2">${esc(saveEl.textContent)}</span></div></div></section>
  <section class="panel"><h2 style="font-size:22px;margin-bottom:4px">Learning path</h2><p class="muted" style="margin:0 0 14px">Pass each module's check (80%) and boss challenge to finish it. Modules 2–5 and the capstone arrive in phases 2 and 3.</p>
  <div class="track">${MODS.map(m=>{const isU=unlocked(m.id),dn=done(m.id),p=isU?mastery(m.id):0;
  return `<a class="stn ${dn?"done":""} ${isU?"":"lock"}" href="#${m.id}"><span class="n">${m.n}${dn?" · done":isU?"":" · phase "+m.phase}</span><h3>${m.t}</h3>${isU?`<div class="bar" aria-label="${p}% mastery"><i style="width:${p}%"></i></div><small class="muted">${p}% mastery</small>`:`<small class="muted">Locked</small>`}</a>`}).join("")}</div></section>
@@ -422,6 +445,7 @@ function viewMod(id){const meta=MODS.find(x=>x.id===id),m=S.m[id];
  <section class="panel card" id="stage"></section></div>`;
  app.querySelectorAll(".steps button").forEach(b=>b.onclick=()=>{m.step=+b.dataset.s;save();viewMod(id)});
  const st=document.getElementById("stage"),k=STEPS[m.step][0];
+ const cur=app.querySelector('.steps [aria-current="step"]');if(cur){const sc=cur.parentElement;sc.scrollLeft=cur.offsetLeft-sc.clientWidth/2+cur.offsetWidth/2}
  ({hook:stHook,concepts:stConcepts,lab:stLab,paper:stPaper,check:stCheck,explain:stExplain,boss:stBoss})[k](id,st);
  if(!st.querySelector(".stepnav")){st.insertAdjacentHTML("beforeend",navBtns(id));}
  wireNav(id)}

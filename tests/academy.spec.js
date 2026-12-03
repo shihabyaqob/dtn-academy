@@ -139,3 +139,25 @@ test('progress survives a reload', async ({ page }) => {
   await page.goto('/#home');
   await expect(page.locator('.stat b').first()).not.toHaveText('0');
 });
+
+test('layout fits the screen: compact header, nav always reachable', async ({ page }) => {
+  await page.goto('/#m0');
+  const vw = page.viewportSize().width;
+  const header = await page.locator('.strip').evaluate(e => e.offsetHeight);
+  expect(header).toBeLessThanOrEqual(80);
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  for (const name of ['Dashboard', 'Module 0', 'Module 1', 'Glossary']) await expect(nav.getByRole('link', { name })).toBeVisible();
+  if (vw <= 760) {
+    const box = await nav.boundingBox();
+    expect(box.y + box.height).toBeGreaterThan(page.viewportSize().height - 4);
+  }
+  await page.locator('.steps button', { hasText: 'Boss challenge' }).click();
+  await expect(page.locator('.steps button[aria-current="step"]')).toBeInViewport();
+});
+
+test('follows the system theme', async ({ page }) => {
+  await page.goto('/');
+  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const dark = await page.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches);
+  expect(bg).toBe(dark ? 'rgb(38, 38, 36)' : 'rgb(250, 249, 245)');
+});

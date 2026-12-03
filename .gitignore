@@ -4,3 +4,5 @@ test-results/
 .DS_Store
 publish-to-github.command
 publish-log.txt
+make-private.command
+push-update.command
