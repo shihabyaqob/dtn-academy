@@ -1,0 +1,13 @@
+{
+  "name": "dtn-academy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive course on digital twin networks, built from the papers in the McMaster PhD reading list.",
+  "scripts": {
+    "start": "node tests/serve.js",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}
