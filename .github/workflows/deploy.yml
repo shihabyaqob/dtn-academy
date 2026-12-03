@@ -47,7 +47,10 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: test
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # Off by default so a private repo on a free plan doesn't show failed deploys.
+    # To publish to GitHub Pages: make the repo public (or use GitHub Pro), then run
+    #   gh variable set DEPLOY_PAGES --body true --repo shihabyaqob/dtn-academy
+    if: vars.DEPLOY_PAGES == 'true' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
